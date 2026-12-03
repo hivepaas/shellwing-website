@@ -37,8 +37,13 @@ const rights = ['Run commands', 'Read files', 'Write files', 'Read notes', 'Add 
         </li>
         <li>
           <strong>Risky commands wait for you.</strong> <code>rm -rf</code>, <code>systemctl stop</code>,
-          <code>drop</code> and the rest of your list wait until you allow them. Or have every command ask, or let a
-          host run freely.
+          <code>drop</code> and the rest of your list wait until you allow them, read as your shell reads them: quotes,
+          <code>bash -c</code> or options in another order do not slip past, and nor does a file written to
+          <code>/etc/</code> or <code>~/.ssh/</code>. Or have every command ask, or let a host run freely.
+        </li>
+        <li>
+          <strong>Your own terminal, too.</strong> Give an agent this computer's shell as you give a host, with the same
+          choices: no sshd to set up, and its commands kept in AI activity with the rest.
         </li>
         <li>
           <strong>Watch it work.</strong> AI activity keeps every command and what it printed. Given through a tab, an
