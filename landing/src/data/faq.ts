@@ -15,7 +15,7 @@ export const faq: FaqItem[] = [
   {
     question: 'How do AI agents use my servers through shellwing?',
     answer:
-      'In Settings › AI, add your client (Claude Code, Claude Desktop, Codex CLI, Cursor, VS Code, Windsurf, Zed, Gemini CLI, Cline, or any that speaks MCP) and paste the config shellwing shows into it. Then give it hosts: for how long, and what it may do there (run commands, read or write files, read and add to your notes, use your snippets). shellwing signs in for the agent with what you saved, so it never sees a key, a password or a passphrase. Commands on your risky list wait until you allow them, AI activity keeps everything it ran, and you can pause it or take a host back at any time.',
+      "In Settings › AI, add your client (Claude Code, Claude Desktop, Codex CLI, Cursor, VS Code, Windsurf, Zed, Gemini CLI, Cline, or any that speaks MCP) and paste the config shellwing shows into it. Then give it hosts, or this computer's own terminal: for how long, and what it may do there (run commands, read or write files, read and add to your notes, use your snippets). shellwing signs in for the agent with what you saved, so it never sees a key, a password or a passphrase. Commands on your risky list wait until you allow them, AI activity keeps everything it ran, and you can pause it or take a host back at any time.",
   },
   {
     question: 'How do I install it, and how does it update?',
