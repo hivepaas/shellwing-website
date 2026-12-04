@@ -4,6 +4,9 @@ export const SITE_URL = 'https://shellwing.app';
 export const GITHUB_URL = 'https://github.com/hivepaas/shellwing';
 export const HIVEPAAS_URL = 'https://hivepaas.com';
 
+// Where to write about privacy and help, as on packwing.app.
+export const SUPPORT_EMAIL = 'tiendc.hp@gmail.com';
+
 // The repository's docs.
 export const PLATFORMS_DOC_URL = `${GITHUB_URL}/blob/main/docs/platforms.md`;
 export const CONFIG_DOC_URL = `${GITHUB_URL}/blob/main/docs/configuration.md`;
