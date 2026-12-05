@@ -1,7 +1,8 @@
 ---
 // privacy.astro - what shellwing, the apps, and this website do with your
-// data. Google's OAuth consent screen links here as the app's privacy policy,
-// so the Google Drive section says what Google asks a policy to say.
+// data. Google's OAuth consent screen and Dropbox's app review link here as
+// the app's privacy policy, so the Google Drive and Dropbox sections say what
+// they ask a policy to say.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { GITHUB_URL, SUPPORT_EMAIL } from '../data/site';
 
@@ -14,7 +15,7 @@ const pageDescription =
   title={pageTitle}
   description={pageDescription}
   path="/privacy"
-  keywords="shellwing privacy, shellwing privacy policy, SSH client privacy, Google Drive sync privacy"
+  keywords="shellwing privacy, shellwing privacy policy, SSH client privacy, Google Drive sync privacy, Dropbox sync privacy"
 >
   <section class="section prose-top">
     <div class="container">
@@ -55,8 +56,8 @@ const pageDescription =
           </li>
           <li>
             <strong>Sync, if you turn it on.</strong> Your vault syncs only to the place you choose: a folder another
-            app syncs (iCloud Drive, Syncthing, Dropbox), a WebDAV server, S3-compatible storage, a Git repository, a
-            shellwing server, or your Google Drive (below). What goes there is <strong>encrypted on your device</strong>
+            app syncs (iCloud Drive, Syncthing), a WebDAV server, S3-compatible storage, a Git repository, a shellwing
+            server, iCloud, OneDrive, or your Google Drive or Dropbox (below). What goes there is <strong>encrypted on your device</strong>
             before it leaves, with your vault's key, which never leaves your devices: the place, and whoever runs it,
             sees encrypted files, not your hosts or secrets. The credentials of a place are kept in the vault, as that
             device's own, and are sent to that place alone.
@@ -105,6 +106,34 @@ const pageDescription =
           including the Limited Use requirements.
         </p>
 
+        <h2>Dropbox</h2>
+        <p>When you choose to sync your vault through Dropbox and sign in with Dropbox:</p>
+        <ul>
+          <li>
+            <strong>What shellwing may reach:</strong> one folder of its own, <em>Apps › shellwing</em> in your Dropbox
+            (Dropbox's <em>App folder</em> access). It cannot see, read or change any other file in your Dropbox.
+          </li>
+          <li>
+            <strong>What it keeps there:</strong> your vault's files, encrypted on your device before they are uploaded.
+            Neither Dropbox nor we can read them.
+          </li>
+          <li>
+            <strong>What it reads about your account:</strong> your Dropbox account's email address and its account id,
+            to show which account your devices sync with and to make sure they all use the same one. These stay on your
+            devices.
+          </li>
+          <li>
+            <strong>Where it goes:</strong> between your devices and your own Dropbox, nowhere else. We do not receive
+            your Dropbox data or your vault; no person reads it; it is not used for ads, sold, or shared with anyone,
+            and it is not used to train AI models.
+          </li>
+          <li>
+            <strong>Sign-in tokens</strong> are kept on each device, in its encrypted vault. <em>Stop syncing</em> in
+            shellwing takes the access back. You can also take it back at any time in Dropbox (Settings › Connected
+            apps), and delete the <em>Apps › shellwing</em> folder like any other folder.
+          </li>
+        </ul>
+
         <h2>AI agents</h2>
         <p>
           When you give an AI agent (Claude Code, Codex, Cursor) access to hosts in Settings › AI, the agent runs on
@@ -135,7 +164,7 @@ const pageDescription =
           Questions about privacy: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
 
-        <p class="updated">Last updated December 4, 2026.</p>
+        <p class="updated">Last updated December 5, 2026.</p>
       </div>
     </div>
   </section>
