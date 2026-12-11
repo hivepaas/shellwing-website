@@ -7,6 +7,11 @@ export const HIVEPAAS_URL = 'https://hivepaas.com';
 // Where to write about privacy and help, as on packwing.app.
 export const SUPPORT_EMAIL = 'tiendc.hp@gmail.com';
 
+// The portal sells Plus and starts its trial: the app's Settings › License
+// opens the same page for Buy.
+export const PORTAL_URL = 'https://portal.hivepaas.com';
+export const PORTAL_PRICING_URL = `${PORTAL_URL}/pricing/shellwing`;
+
 // The repository's docs.
 export const PLATFORMS_DOC_URL = `${GITHUB_URL}/blob/main/docs/platforms.md`;
 export const CONFIG_DOC_URL = `${GITHUB_URL}/blob/main/docs/configuration.md`;
