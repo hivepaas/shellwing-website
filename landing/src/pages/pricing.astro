@@ -53,6 +53,21 @@ const faq = [
   },
 ];
 
+// An offer whose price is ex. VAT, as the pricing page says and as
+// hivepaas.com's own structured data states it.
+const offer = (name: string, price: string) => ({
+  '@type': 'Offer',
+  name,
+  price,
+  priceCurrency: 'USD',
+  priceSpecification: {
+    '@type': 'UnitPriceSpecification',
+    price,
+    priceCurrency: 'USD',
+    valueAddedTaxIncluded: false,
+  },
+});
+
 const siteUrl = `${SITE_URL}/pricing`;
 const offers = {
   '@context': 'https://schema.org',
@@ -61,9 +76,9 @@ const offers = {
   url: siteUrl,
   description: pageDescription,
   offers: [
-    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Plus, a year', price: '19.99', priceCurrency: 'USD' },
-    { '@type': 'Offer', name: 'Plus, a month', price: '1.99', priceCurrency: 'USD' },
+    offer('Free', '0'),
+    offer('Plus, a year', '19.99'),
+    offer('Plus, a month', '1.99'),
   ],
 };
 const faqData = {
@@ -125,6 +140,7 @@ const faqData = {
           <h2 class="plan-name">Plus</h2>
           <p class="plan-price yearly"><span class="amount">$19.99</span><span class="per">a year</span></p>
           <p class="plan-price monthly"><span class="amount">$1.99</span><span class="per">a month</span></p>
+          <p class="plan-tax">ex.&nbsp;VAT</p>
           <p class="plan-lead">Sync anywhere, and AI without limits.</p>
           <ul class="check-list">
             <li>Everything in Free</li>
@@ -144,6 +160,7 @@ const faqData = {
           <h2 class="plan-name">Pro</h2>
           <p class="plan-price yearly"><span class="amount">$29.99</span><span class="per">a year</span></p>
           <p class="plan-price monthly"><span class="amount">$2.99</span><span class="per">a month</span></p>
+          <p class="plan-tax">ex.&nbsp;VAT</p>
           <p class="plan-lead">Plus, with Shellwing cloud.</p>
           <ul class="check-list">
             <li>Everything in Plus</li>
@@ -159,6 +176,7 @@ const faqData = {
           <h2 class="plan-name">Business</h2>
           <p class="plan-price yearly"><span class="amount">$39.99</span><span class="per">a person a year</span></p>
           <p class="plan-price monthly"><span class="amount">$3.99</span><span class="per">a person a month</span></p>
+          <p class="plan-tax">ex.&nbsp;VAT</p>
           <p class="plan-lead">Pro for your organization.</p>
           <ul class="check-list">
             <li>Everything in Pro, for each person</li>
@@ -172,7 +190,7 @@ const faqData = {
       </div>
 
       <p class="checkout-note">
-        Prices are in US dollars, before any tax your country adds. A year costs 10 months. Checkout is at{' '}
+        Prices are in US dollars, ex.&nbsp;VAT and any other tax your country adds. A year costs 10 months. Checkout is at{' '}
         <a href={PORTAL_PRICING_URL}>portal.hivepaas.com</a>, with{' '}
         <a href="https://www.paddle.com" target="_blank" rel="noopener noreferrer">Paddle</a>{' '}
         as our reseller and merchant of record: Paddle takes the payment, adds the tax, and sends the receipt. See our{' '}
@@ -349,6 +367,13 @@ const faqData = {
   .plan-price .per {
     color: var(--text-secondary);
     font-size: 0.92rem;
+  }
+
+  /* The tax basis, so a price on the card reads the same as the checkout's. */
+  .plan-tax {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    margin: 0 0 0.5rem;
   }
 
   .plan-soon .plan-price .amount {
