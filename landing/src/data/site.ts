@@ -4,8 +4,9 @@ export const SITE_URL = 'https://shellwing.app';
 export const GITHUB_URL = 'https://github.com/hivepaas/shellwing';
 export const HIVEPAAS_URL = 'https://hivepaas.com';
 
-// Where to write about privacy and help, as on packwing.app.
-export const SUPPORT_EMAIL = 'tiendc.hp@gmail.com';
+// Where to write about privacy, help, and the Terms: HivePaaS's one mailbox,
+// as on hivepaas.com's legal pages.
+export const SUPPORT_EMAIL = 'support@hivepaas.com';
 
 // The portal sells Plus and starts its trial: the app's Settings › License
 // opens the same page for Buy.
