@@ -1,13 +1,13 @@
 ---
 // Footer.astro - the sections again, the project's links, the license
-import { PRODUCTS, PRODUCT_ID, GITHUB_URL, CONFIG_DOC_URL, PLATFORMS_DOC_URL, LICENSE_URL, CONTRIBUTING_URL } from '../data/site';
+import { PRODUCTS, PRODUCT_ID, GITHUB_URL, CONFIG_DOC_URL, PLATFORMS_DOC_URL, LICENSE_URL, CONTRIBUTING_URL, SUPPORT_EMAIL } from '../data/site';
 
 // The Products column shows the hive's other apps, not this one.
 const others = PRODUCTS.filter((product) => product.id !== PRODUCT_ID);
 
 const columns = [
   {
-    title: 'shellwing',
+    title: 'Shellwing',
     links: [
       { href: '/#features', label: 'Features' },
       { href: '/#local', label: 'Local terminal' },
@@ -54,7 +54,7 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="/" class="brand-logo" aria-label="shellwing home">
+        <a href="/" class="brand-logo" aria-label="Shellwing home">
           <img src="/logo.svg" width="28" height="28" alt="" />
           <span>shell<span class="brand-highlight">wing</span></span>
         </a>
@@ -88,8 +88,12 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer-bottom">
-      <span>© {year} HivePaaS. shellwing is free software under the GPL-3.0.</span>
-      <span>The shellwing name and logo are trademarks of HivePaaS.</span>
+      <span>© {year} HivePaaS. Shellwing is free software under the GPL-3.0.</span>
+      <span>The Shellwing name and logo are trademarks of HivePaaS.</span>
+      <span>
+        Questions? Write to{' '}
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+      </span>
     </div>
   </div>
 </footer>
@@ -201,5 +205,15 @@ const year = new Date().getFullYear();
     gap: 0.75rem;
     color: var(--text-muted);
     font-size: 0.82rem;
+  }
+
+  .footer-bottom a {
+    color: var(--text-secondary);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-bottom a:hover {
+    color: var(--text-primary);
   }
 </style>

@@ -1,5 +1,5 @@
 ---
-// index.astro - shellwing's landing page
+// index.astro - Shellwing's landing page
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import AiAccess from '../components/AiAccess.astro';
@@ -15,7 +15,7 @@ import GetStarted from '../components/GetStarted.astro';
 import { faq } from '../data/faq';
 import { SITE_URL, GITHUB_URL } from '../data/site';
 
-const pageTitle = 'shellwing — the SSH client that lets AI get your work done';
+const pageTitle = 'Shellwing — the SSH client that lets AI get your work done';
 const pageDescription =
   'A native SSH client for macOS, Windows and Linux that lets AI agents such as Claude Code, Codex and Cursor work on your servers over MCP, without ever seeing a key: risky commands wait for you. Built with Rust and Zig, with tabs, split panes, SFTP, port forwarding, snippets, notes and an encrypted vault that syncs.';
 const siteUrl = `${SITE_URL}/`;
@@ -23,7 +23,7 @@ const ogImage = new URL('/og-image.png', siteUrl).href;
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
-  name: 'shellwing',
+  name: 'Shellwing',
   url: siteUrl,
   description: pageDescription,
   applicationCategory: 'DeveloperApplication',
@@ -48,7 +48,7 @@ const faqData = {
   title={pageTitle}
   description={pageDescription}
   path="/"
-  keywords="SSH client, AI agents, MCP, Model Context Protocol, Claude Code, Codex, terminal, Rust, Zig, Ghostty, GPUI, SFTP, port forwarding, snippets, Termius alternative, open source SSH client, shellwing"
+  keywords="SSH client, AI agents, MCP, Model Context Protocol, Claude Code, Codex, terminal, Rust, Zig, Ghostty, GPUI, SFTP, port forwarding, snippets, Termius alternative, open source SSH client, Shellwing"
   jsonLd={[structuredData, faqData]}
 >
   <Hero />

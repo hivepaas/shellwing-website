@@ -1,4 +1,4 @@
-// The release the download section offers, and its files: named as shellwing's
+// The release the download section offers, and its files: named as Shellwing's
 // scripts/package_*.sh name them. A new release changes VERSION only.
 
 import { GITHUB_URL } from './site';
@@ -62,7 +62,7 @@ export const systems: Os[] = [
     ],
     steps: [
       'Open the .dmg.',
-      'Drag shellwing into Applications.',
+      'Drag Shellwing into Applications.',
       'Open it from Applications or Spotlight.',
     ],
     firstRun:
@@ -89,7 +89,7 @@ brew install --cask hivepaas/tap/shellwing`,
     ],
     steps: [
       'Run the installer: it installs for you, without admin rights.',
-      'Start shellwing from the Start menu.',
+      'Start Shellwing from the Start menu.',
       'Updates install themselves when you say so.',
     ],
     firstRun:
@@ -173,11 +173,11 @@ export const comingSoon: ComingSoon[] = [
   {
     id: 'ios',
     name: 'iOS',
-    text: 'shellwing for iPhone is coming soon, with your hosts, vault and sync.',
+    text: 'Shellwing for iPhone is coming soon, with your hosts, vault and sync.',
   },
   {
     id: 'android',
     name: 'Android',
-    text: 'shellwing for Android is coming soon, with your hosts, vault and sync.',
+    text: 'Shellwing for Android is coming soon, with your hosts, vault and sync.',
   },
 ];
