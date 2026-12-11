@@ -15,7 +15,7 @@ const pageDescription =
   title={pageTitle}
   description={pageDescription}
   path="/privacy"
-  keywords="shellwing privacy, shellwing privacy policy, SSH client privacy, Google Drive sync privacy, Dropbox sync privacy"
+  keywords="shellwing privacy, shellwing privacy policy, SSH client privacy, Google Drive sync privacy, Dropbox sync privacy, App Store subscription privacy"
 >
   <section class="section prose-top">
     <div class="container">
@@ -61,6 +61,16 @@ const pageDescription =
             before it leaves, with your vault's key, which never leaves your devices: the place, and whoever runs it,
             sees encrypted files, not your hosts or secrets. The credentials of a place are kept in the vault, as that
             device's own, and are sent to that place alone.
+          </li>
+          <li>
+            <strong>Your license key, if you have one.</strong> A key bought on HivePaaS's portal
+            (<code>portal.hivepaas.com</code>) is checked on your device, with no request. While
+            <em>Ask for a newer key once a day</em> is on (Settings › License), and when you press <em>Refresh</em>
+            there, shellwing sends the key alone to the portal, so that a renewal, a change of plan or a cancel reaches
+            your devices.
+          </li>
+          <li>
+            <strong>The App Store, if you subscribe there.</strong> Below.
           </li>
         </ul>
         <p>
@@ -134,6 +144,33 @@ const pageDescription =
           </li>
         </ul>
 
+        <h2>Plus from the App Store</h2>
+        <p>On iPhone and on the Mac App Store's shellwing, Plus is an App Store subscription:</p>
+        <ul>
+          <li>
+            <strong>Apple handles the purchase.</strong> You subscribe, restore and cancel through your Apple Account;
+            your payment details go to Apple, never to shellwing or to us. Apple's use of them is covered by
+            <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">its privacy policy</a>.
+          </li>
+          <li>
+            <strong>shellwing checks it on your device.</strong> It asks the App Store which subscription you hold, and
+            the App Store answers with a record it signed. Nothing is sent to us for that.
+          </li>
+          <li>
+            <strong>Your other devices, only if you ask.</strong> <em>Use Plus on your other devices</em> (Settings ›
+            License) sends that signed record, and nothing else, to HivePaaS's portal, then opens the portal in your
+            browser, where you sign in to your HivePaaS account to link the subscription to it. The record names the
+            subscription (its product, its transaction ids, when it was bought and when it renews), not you: no name,
+            no email, no payment details. A record that is not linked within ten minutes is no longer usable.
+          </li>
+          <li>
+            <strong>What the portal keeps once it is linked:</strong> the subscription's original transaction id, its
+            plan and the date it is paid through, with your account, for the license key it issues for your other
+            devices. To keep that key current, the portal asks the App Store about that subscription's renewals, with
+            that id. It is not used for anything else, sold or shared.
+          </li>
+        </ul>
+
         <h2>AI agents</h2>
         <p>
           When you give an AI agent (Claude Code, Codex, Cursor) access to hosts in Settings › AI, the agent runs on
@@ -164,7 +201,7 @@ const pageDescription =
           Questions about privacy: <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
         </p>
 
-        <p class="updated">Last updated December 5, 2026.</p>
+        <p class="updated">Last updated December 11, 2026.</p>
       </div>
     </div>
   </section>
