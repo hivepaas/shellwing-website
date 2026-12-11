@@ -1,0 +1,193 @@
+---
+// terms.astro - Terms of Service for buying and using shellwing Plus, which
+// Paddle's website review asks for. The seller's details are in
+// src/data/legal.ts, as on hivepaas.com, whose Paddle account sells Plus.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legal, GRACE_DAYS, REFUND_DAYS, TRIAL_DAYS } from '../data/legal';
+import { LICENSE_URL, PORTAL_URL } from '../data/site';
+
+const pageTitle = 'Terms of Service — shellwing';
+const pageDescription =
+  'The terms for buying and using shellwing Plus and a license key. Paddle.com is the merchant of record for orders on the portal; the App Store sells Plus on iPhone and in the Mac App Store.';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  path="/terms"
+  keywords="shellwing terms of service, shellwing terms, shellwing plus subscription terms"
+>
+  <section class="section prose-top">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Legal</span>
+        <h1 class="section-title"><span class="text-gradient-white">Terms of Service</span></h1>
+      </div>
+
+      <div class="prose">
+        <p>
+          These terms apply when you buy or use shellwing Plus or a shellwing license key, and when you use the
+          HivePaaS portal at <a href={PORTAL_URL}>portal.hivepaas.com</a> for it. shellwing licenses are sold by{' '}
+          {legal.entityName}, {legal.address} (“we”, “us”). By starting a trial or buying Plus, you agree to them.
+        </p>
+
+        <h2 id="software">1. shellwing and licenses</h2>
+        <ul>
+          <li>
+            <strong>shellwing is free software.</strong> It is released under the{' '}
+            <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a>. These
+            terms do not limit any right that license gives you.
+          </li>
+          <li>
+            <strong>Free has no time limit.</strong> Without a license key, shellwing runs on Free, with its limits, for
+            every host and every device.
+          </li>
+          <li>
+            <strong>A license is a key.</strong> A license key gives the plan you chose to your account, on every
+            device you use shellwing on, for the period you paid for. Keys are not counted per device.
+          </li>
+          <li>
+            <strong>A limit only stops what is started.</strong> No plan, downgrade or expiry deletes anything, or
+            stops what runs. Without Plus, shellwing refuses only to start what needs it: syncing through Google Drive,
+            OneDrive, iCloud or Dropbox, giving more than two hosts to AI, and session logs.
+          </li>
+        </ul>
+
+        <h2 id="orders">2. Orders and payment</h2>
+        <blockquote>
+          Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all
+          our orders. Paddle provides all customer service inquiries and handles returns.
+        </blockquote>
+        <ul>
+          <li>
+            When you buy Plus on the portal, you buy it from Paddle, under{' '}
+            <a href="https://www.paddle.com/legal/checkout-buyer-terms" target="_blank" rel="noopener noreferrer"
+              >Paddle's buyer terms</a
+            >. Paddle takes the payment, charges and remits sales tax, issues invoices and receipts, and handles refunds
+            and payment questions.
+          </li>
+          <li>
+            Prices on our website are in US dollars, before tax. Tax is calculated at checkout from your location, and the
+            checkout may show the price in your currency.
+          </li>
+          <li>We never see or store your card or other payment details.</li>
+        </ul>
+
+        <h2 id="app-store">3. Plus from the App Store</h2>
+        <p>
+          On iPhone and in the Mac App Store's shellwing, Plus is an App Store subscription. Apple sells it, under
+          Apple's terms: Apple takes the payment, renews and cancels the subscription, and handles its refunds. Section 2
+          and our Refund Policy do not apply to it. Linked to your portal account, it gives you a key for your other
+          devices too, for as long as Apple says the subscription is paid.
+        </p>
+
+        <h2 id="subscriptions">4. Subscriptions, renewal and cancellation</h2>
+        <ul>
+          <li>
+            Plus is a subscription, billed monthly or yearly. It renews at the end of each period, at the price then in
+            force, until you cancel it.
+          </li>
+          <li>
+            You can cancel at any time, from your account's subscriptions on the portal (or, for the App Store, in your
+            Apple account's subscriptions). Plus then lasts to the end of the period you paid for, and is not renewed.
+          </li>
+          <li>
+            If a renewal payment fails, Paddle retries it for a while, which a paid key's grace covers (see{' '}
+            <a href="#keys">License keys</a>). If it is still not paid, the subscription is canceled.
+          </li>
+        </ul>
+
+        <h2 id="trial">5. The free trial</h2>
+        <p>
+          The {TRIAL_DAYS}-day trial of Plus needs no card and is not a subscription: nothing is charged, and when it ends
+          shellwing is on Free again unless you buy Plus. There is one trial per account.
+        </p>
+
+        <h2 id="keys">6. License keys</h2>
+        <ul>
+          <li>
+            The portal shows your key and emails it to you. shellwing checks a key on your device, so it works without
+            internet access.
+          </li>
+          <li>
+            Once a day, shellwing asks the portal for a newer key, sending only the key, so that a renewal, a change or a
+            cancel reaches your device. You can turn this off in Settings › License; the key then lasts to its end.
+          </li>
+          <li>
+            A paid key keeps working for {GRACE_DAYS} days after the period it was paid for. A trial key has no grace
+            period. shellwing is then on Free.
+          </li>
+          <li>
+            A key carries your account's name and email address. Keep it private: do not publish it, or share it with
+            anyone else.
+          </li>
+        </ul>
+
+        <h2 id="refunds">7. Refunds</h2>
+        <p>
+          Any payment on the portal is refunded in full on request within {REFUND_DAYS} days, through Paddle. See our{' '}
+          <a href="/refunds">Refund Policy</a>.
+        </p>
+
+        <h2 id="account">8. Your portal account</h2>
+        <ul>
+          <li>Give accurate details, keep your sign-in safe, and tell us if someone else uses your account.</li>
+          <li>
+            We may suspend or close an account that is used for fraud, to abuse the trial, or to attack the portal, and
+            revoke its licenses.
+          </li>
+          <li>You can ask us to close your account at any time.</li>
+        </ul>
+
+        <h2 id="availability">9. Availability and support</h2>
+        <ul>
+          <li>
+            We try to keep the portal and the services shellwing syncs through working, but do not promise that they
+            always will be. shellwing does not depend on the portal to run: keys are checked on your device, and a key
+            also arrives by email.
+          </li>
+          <li>
+            Google Drive, OneDrive, iCloud and Dropbox are run by their own companies, under their own terms. Your vault
+            is encrypted on your device before it goes there.
+          </li>
+          <li>For help, write to <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.</li>
+        </ul>
+
+        <h2 id="warranty">10. Disclaimer</h2>
+        <p>
+          shellwing is provided “as is”, as the GPL-3.0 says, and licenses and the portal are provided “as is” too,
+          without warranties of any kind, to the extent the law allows. This does not affect rights that you have as a
+          consumer and that cannot be excluded.
+        </p>
+
+        <h2 id="liability">11. Limitation of liability</h2>
+        <p>
+          To the extent the law allows, we are not liable for indirect or consequential loss, or for loss of data, profit
+          or business, and our total liability for any claim is limited to what you paid for your license in the 12
+          months before it. Nothing in these terms limits liability that cannot be limited by law.
+        </p>
+
+        <h2 id="changes">12. Changes to these terms</h2>
+        <p>
+          We may change these terms. We will post the new version here and, for a change that matters, tell account
+          holders by email before it applies. A change does not apply to a period you have already paid for.
+        </p>
+
+        <h2 id="law">13. Governing law</h2>
+        <p>
+          These terms are governed by {legal.governingLaw}. If you are a consumer, you also keep the protection of the
+          mandatory laws of the country where you live.
+        </p>
+
+        <h2 id="contact">14. Contact</h2>
+        <p>
+          {legal.entityName}, {legal.address}. Email: <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
+          For an order, a payment or a refund on the portal, contact Paddle at{' '}
+          <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>.
+        </p>
+
+        <p class="updated">Last updated {legal.updated}.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,92 @@
+---
+// refunds.astro - Refund Policy, which Paddle's website review asks for.
+// Refunds go through Paddle (or Apple, for the App Store), never by email to
+// us: nothing may depend on a person answering mail. As the portal does it:
+// a full refund of a period revokes the license and cancels the subscription.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { legal, REFUND_DAYS } from '../data/legal';
+
+const pageTitle = 'Refund Policy — shellwing';
+const pageDescription = `A full refund of any shellwing Plus payment on request within ${REFUND_DAYS} days, through Paddle, our merchant of record.`;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  path="/refunds"
+  keywords="shellwing refund policy, shellwing refund, shellwing plus refund"
+>
+  <section class="section prose-top">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Legal</span>
+        <h1 class="section-title"><span class="text-gradient-white">Refund Policy</span></h1>
+      </div>
+
+      <div class="prose">
+        <h2 id="policy">A full refund within {REFUND_DAYS} days</h2>
+        <p>
+          If Plus is not right for you, any payment for it on the portal is refunded in full on request within{' '}
+          {REFUND_DAYS} days of the payment. That holds for the first payment and for every renewal, monthly or yearly.
+          You do not need to give a reason.
+        </p>
+
+        <h2 id="how">How to ask for a refund</h2>
+        <p>
+          Paddle.com is our merchant of record: it sold you Plus, and it handles refunds. Ask through Paddle, not by
+          email to us:
+        </p>
+        <ol>
+          <li>Go to <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>.</li>
+          <li>Find your order with the email address you paid with.</li>
+          <li>Ask for a refund of the payment.</li>
+        </ol>
+        <p>
+          The money goes back to the payment method you used. How long it takes to arrive depends on your bank or card
+          provider.
+        </p>
+
+        <h2 id="app-store">Plus bought in the App Store</h2>
+        <p>
+          On iPhone and in the Mac App Store's shellwing, Plus is sold by Apple, and Apple decides on its refunds. Ask
+          at <a href="https://reportaproblem.apple.com" target="_blank" rel="noopener noreferrer"
+            >reportaproblem.apple.com</a
+          >. When Apple refunds it, the key it gave your other devices is renewed no more.
+        </p>
+
+        <h2 id="after">What happens after a refund</h2>
+        <ul>
+          <li>
+            <strong>The license is revoked.</strong> Once a payment for a period, the first one or a renewal, is refunded
+            in full, the portal issues no more keys for it.
+          </li>
+          <li>
+            <strong>The subscription is canceled.</strong> The portal cancels it at once, so nothing more is charged for
+            it.
+          </li>
+          <li>
+            <strong>The key you have runs out on its own.</strong> Keys are checked on your devices and cannot be
+            recalled, so the key you have keeps working until it runs out. shellwing is then on Free.
+          </li>
+          <li>
+            <strong>Nothing is deleted.</strong> As at any end of Plus, your vault, the hosts you gave to AI and your
+            session logs stay. Syncing through Google Drive, OneDrive, iCloud or Dropbox pauses, and goes on once Plus
+            is back.
+          </li>
+        </ul>
+
+        <h2 id="other">Partial refunds and credits</h2>
+        <p>A partial refund or a credit does not revoke the license or cancel the subscription.</p>
+
+        <h2 id="contact">Questions</h2>
+        <p>
+          For a payment or a refund, contact Paddle at{' '}
+          <a href="https://paddle.net" target="_blank" rel="noopener noreferrer">paddle.net</a>. For anything else:{' '}
+          <a href={`mailto:${legal.contactEmail}`}>{legal.contactEmail}</a>.
+        </p>
+
+        <p class="updated">Last updated {legal.updated}.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

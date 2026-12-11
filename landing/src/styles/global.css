@@ -505,7 +505,7 @@ code {
   white-space: nowrap;
 }
 
-/* A page of text: /privacy. */
+/* A page of text: /privacy, /terms, /refunds. */
 .prose-top {
   padding-top: calc(var(--header-height) + 4.5rem);
 }
@@ -531,12 +531,23 @@ code {
 }
 
 .prose p,
-.prose ul {
+.prose ul,
+.prose ol {
   margin-bottom: 1rem;
 }
 
-.prose ul {
+.prose ul,
+.prose ol {
   padding-left: 1.25rem;
+}
+
+.prose blockquote {
+  margin: 0 0 1rem;
+  padding: 0.85rem 1.15rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--bg-card);
+  color: var(--text-primary);
 }
 
 .prose li {
