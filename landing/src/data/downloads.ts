@@ -3,7 +3,7 @@
 
 import { GITHUB_URL } from './site';
 
-export const VERSION = '0.5.0';
+export const VERSION = '1.0.0';
 export const RELEASE_URL = `${GITHUB_URL}/releases/tag/v${VERSION}`;
 export const RELEASES_URL = `${GITHUB_URL}/releases`;
 
