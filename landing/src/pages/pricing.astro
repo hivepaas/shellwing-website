@@ -1,0 +1,458 @@
+---
+// pricing.astro - Free, Plus, and Pro and Business, which come with shellwing
+// cloud and are shown before they are sold. Plans and prices as
+// docs/design/license.md in the app's repository has them. Buy and the trial
+// are the portal's: the app's Settings › License opens the same page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_URL, PORTAL_PRICING_URL, LICENSE_URL, SUPPORT_EMAIL } from '../data/site';
+
+const pageTitle = 'Pricing — shellwing';
+const pageDescription =
+  'shellwing is free, for every host and every device. Plus is $19.99 a year or $1.99 a month: sync through Google Drive, OneDrive, iCloud or Dropbox, any number of hosts for AI, and session logs.';
+
+const faq = [
+  {
+    question: 'What does Free leave out?',
+    answer:
+      'Three things. Signing in to Google Drive, OneDrive, iCloud or Dropbox to sync your vault; giving more than 2 hosts to AI agents; and session logs. Everything else is free: every host, every device, tabs, split panes, SFTP, port forwarding, the vault, and syncing through a folder, WebDAV, S3, Git or a shellwing server.',
+  },
+  {
+    question: 'Can I sync through Dropbox on Free?',
+    answer:
+      'Yes, through its own app: a folder that Dropbox, OneDrive or iCloud Drive keeps in step is a folder, and a folder is free. What Plus adds is signing in to the service from shellwing, with nothing else to install. That is the only way on Android, and the only way to reach iCloud from Windows, Linux or Android.',
+  },
+  {
+    question: 'What happens when Plus ends?',
+    answer:
+      'Nothing is deleted and nothing is locked away; a limit only stops what is started. Your vault and its sync place stay as they are, and syncing through a service picks up again once a key is back. Hosts you gave to AI stay given, and the session logs you wrote stay, and open.',
+  },
+  {
+    question: 'How many devices does a key cover?',
+    answer:
+      'All of yours. One key is for every device you use shellwing on, the desktop and Android; it is not counted per device. Each device takes the key once, in Settings › License: it is kept in the vault as that device’s own, and does not sync.',
+  },
+  {
+    question: 'Does shellwing send anything?',
+    answer:
+      'A key is checked on your device: shellwing never asks a server whether it is valid. Once a day it asks the portal for a newer key, so that a renewal or a cancel reaches your device; that request carries the key and nothing else, and Settings › License can turn it off.',
+  },
+  {
+    question: 'How does the trial work?',
+    answer:
+      'Plus is free for 14 days, once per account, started from the portal. Settings › License shows the trial and when it ends; after that, shellwing is Free again until you buy.',
+  },
+  {
+    question: 'shellwing is free software. Why pay?',
+    answer:
+      'To keep it going. The code is GPL-3.0 and anyone may build it without the license check. Plus is what pays for the builds that can sign in to Google, Microsoft, Apple and Dropbox, and for the work on all of it.',
+  },
+  {
+    question: 'Can I get a refund?',
+    answer:
+      'Yes, within 14 days of a payment. Paddle, our reseller and merchant of record, handles payments and refunds: ask through paddle.net, or the link in your receipt.',
+  },
+];
+
+const siteUrl = `${SITE_URL}/pricing`;
+const offers = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'shellwing',
+  url: siteUrl,
+  description: pageDescription,
+  offers: [
+    { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Plus, a year', price: '19.99', priceCurrency: 'USD' },
+    { '@type': 'Offer', name: 'Plus, a month', price: '1.99', priceCurrency: 'USD' },
+  ],
+};
+const faqData = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={pageDescription}
+  path="/pricing"
+  keywords="shellwing pricing, shellwing plus, SSH client price, SSH client subscription, SSH client sync Google Drive, SSH client for AI agents"
+  jsonLd={[offers, faqData]}
+>
+  <section class="section pricing-top">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pricing</span>
+        <h1 class="section-title"><span class="text-gradient-white">Free for every host. Plus for the rest.</span></h1>
+        <p class="section-desc">
+          shellwing is free, with no limit on hosts or devices. Plus syncs through the services you already use, and
+          lifts the limits on AI and session logs.
+        </p>
+      </div>
+
+      <!-- Yearly or monthly, without a script: the radio shows its prices. -->
+      <input type="radio" name="billing" id="billing-yearly" class="billing-input" checked />
+      <input type="radio" name="billing" id="billing-monthly" class="billing-input" />
+      <div class="billing" role="radiogroup" aria-label="Billing">
+        <label for="billing-yearly">Yearly <span class="save">2 months free</span></label>
+        <label for="billing-monthly">Monthly</label>
+      </div>
+
+      <div class="plans">
+        <article class="plan bento-card">
+          <h2 class="plan-name">Free</h2>
+          <p class="plan-price"><span class="amount">$0</span></p>
+          <p class="plan-lead">The whole SSH client, for good.</p>
+          <ul class="check-list">
+            <li>Every host and every device, without limit</li>
+            <li>Tabs, split panes, SFTP, port forwarding, the local terminal</li>
+            <li>The encrypted vault, synced through a folder, WebDAV, S3, Git or a shellwing server</li>
+            <li>Up to <strong>2 hosts</strong> given to AI agents</li>
+            <li>The AI activity log: every command an agent ran</li>
+          </ul>
+          <div class="plan-actions">
+            <a href="/#get" class="btn btn-secondary">Download</a>
+          </div>
+        </article>
+
+        <article class="plan plan-featured bento-card">
+          <span class="plan-flag">14 days free</span>
+          <h2 class="plan-name">Plus</h2>
+          <p class="plan-price yearly"><span class="amount">$19.99</span><span class="per">a year</span></p>
+          <p class="plan-price monthly"><span class="amount">$1.99</span><span class="per">a month</span></p>
+          <p class="plan-lead">Sync anywhere, and AI without limits.</p>
+          <ul class="check-list">
+            <li>Everything in Free</li>
+            <li>Sync through <strong>Google Drive, OneDrive, iCloud or Dropbox</strong>, signed in from shellwing</li>
+            <li>Any number of hosts given to AI agents</li>
+            <li>Session logs: <em>Start Logging</em>, or every session logged</li>
+            <li>One key for all of your devices, the desktop and Android</li>
+          </ul>
+          <div class="plan-actions">
+            <a href={PORTAL_PRICING_URL} class="btn btn-primary">Buy Plus</a>
+            <a href={PORTAL_PRICING_URL} class="btn btn-secondary">Try Plus free for 14 days</a>
+          </div>
+        </article>
+
+        <article class="plan plan-soon bento-card">
+          <span class="plan-flag plan-flag-soon">Coming soon</span>
+          <h2 class="plan-name">Pro</h2>
+          <p class="plan-price yearly"><span class="amount">$29.99</span><span class="per">a year</span></p>
+          <p class="plan-price monthly"><span class="amount">$2.99</span><span class="per">a month</span></p>
+          <p class="plan-lead">Plus, with shellwing cloud.</p>
+          <ul class="check-list">
+            <li>Everything in Plus</li>
+            <li>Sync through <strong>shellwing cloud</strong>, with nothing to set up</li>
+          </ul>
+          <div class="plan-actions">
+            <span class="btn btn-secondary btn-disabled" aria-disabled="true">Coming soon</span>
+          </div>
+        </article>
+
+        <article class="plan plan-soon bento-card">
+          <span class="plan-flag plan-flag-soon">Coming soon</span>
+          <h2 class="plan-name">Business</h2>
+          <p class="plan-price yearly"><span class="amount">$39.99</span><span class="per">a person a year</span></p>
+          <p class="plan-price monthly"><span class="amount">$3.99</span><span class="per">a person a month</span></p>
+          <p class="plan-lead">Pro for your organization.</p>
+          <ul class="check-list">
+            <li>Everything in Pro, for each person</li>
+            <li>Hosts and secrets shared with your team</li>
+            <li>Seats and admins, managed in one place</li>
+          </ul>
+          <div class="plan-actions">
+            <span class="btn btn-secondary btn-disabled" aria-disabled="true">Coming soon</span>
+          </div>
+        </article>
+      </div>
+
+      <p class="checkout-note">
+        Prices are in US dollars, before any tax your country adds. A year costs 10 months. Checkout is at{' '}
+        <a href={PORTAL_PRICING_URL}>portal.hivepaas.com</a>, with{' '}
+        <a href="https://www.paddle.com" target="_blank" rel="noopener noreferrer">Paddle</a>{' '}
+        as our reseller and merchant of record: Paddle takes the payment, adds the tax, and sends the receipt. shellwing
+        is free software, under the{' '}
+        <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">GPL-3.0</a>. Questions:{' '}
+        <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section pricing-faq" id="faq">
+    <div class="container faq-container">
+      <div class="section-header">
+        <span class="section-tag">FAQ</span>
+        <h2 class="section-title"><span class="text-gradient-white">About plans.</span></h2>
+      </div>
+
+      <div class="faq-list">
+        {
+          faq.map((item, i) => (
+            <details class="faq-item" open={i === 0}>
+              <summary>
+                {item.question}
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </summary>
+              <p>{item.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .pricing-top {
+    padding-top: calc(var(--header-height) + 4.5rem);
+  }
+
+  .pricing-top .section-header {
+    margin-bottom: 2rem;
+  }
+
+  .pricing-top h1 {
+    text-wrap: balance;
+  }
+
+  /* Yearly or monthly: the radios sit before the plans, so their prices
+     follow the one checked. */
+  .billing-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .billing {
+    display: flex;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .billing label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-card);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .billing .save {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-emerald);
+  }
+
+  #billing-yearly:checked ~ .billing label[for='billing-yearly'],
+  #billing-monthly:checked ~ .billing label[for='billing-monthly'] {
+    color: var(--accent-light);
+    border-color: var(--border-hover);
+    background: rgba(56, 189, 248, 0.1);
+  }
+
+  #billing-yearly:focus-visible ~ .billing label[for='billing-yearly'],
+  #billing-monthly:focus-visible ~ .billing label[for='billing-monthly'] {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  #billing-yearly:checked ~ .plans .monthly,
+  #billing-monthly:checked ~ .plans .yearly {
+    display: none;
+  }
+
+  .plans {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+
+  @media (min-width: 720px) {
+    .plans {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1140px) {
+    .plans {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .plan-featured {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 40px -12px var(--accent-glow);
+  }
+
+  .plan-flag {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 9999px;
+    color: var(--accent-light);
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+  }
+
+  .plan-flag-soon {
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-card);
+  }
+
+  .plan-name {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0.25rem;
+  }
+
+  .plan-price .amount {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .plan-price .per {
+    color: var(--text-secondary);
+    font-size: 0.92rem;
+  }
+
+  .plan-soon .plan-price .amount {
+    color: var(--text-secondary);
+  }
+
+  .plan-lead {
+    color: var(--text-primary);
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+  }
+
+  .plan .check-list {
+    flex: 1;
+    margin-bottom: 1.75rem;
+  }
+
+  .plan-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  .plan-actions .btn {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .btn-disabled {
+    opacity: 0.55;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .checkout-note {
+    max-width: 760px;
+    margin: 2.5rem auto 0;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .checkout-note a {
+    color: var(--accent-light);
+  }
+
+  .pricing-faq {
+    padding-top: 2rem;
+  }
+
+  .faq-container {
+    max-width: 860px;
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .faq-item {
+    border-radius: 16px;
+    border: 1px solid var(--border-card);
+    background: var(--bg-card);
+    transition: border-color 0.2s ease;
+  }
+
+  .faq-item[open] {
+    border-color: rgba(56, 189, 248, 0.3);
+  }
+
+  summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    font-weight: 600;
+    font-size: 1.02rem;
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary svg {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform 0.25s ease;
+  }
+
+  .faq-item[open] summary svg {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .faq-item p {
+    padding: 0 1.4rem 1.3rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    font-size: 0.95rem;
+  }
+</style>
