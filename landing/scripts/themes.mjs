@@ -1,5 +1,5 @@
 // Writes src/data/themes.json, the themes the landing page shows, from
-// shellwing's own theme files. Run from landing/ with the path to a shellwing
+// Shellwing's own theme files. Run from landing/ with the path to a Shellwing
 // checkout: node scripts/themes.mjs ../../shellwing
 import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -22,7 +22,7 @@ const PICKED = [
 
 const checkout = process.argv[2];
 if (!checkout) {
-  console.error('usage: node scripts/themes.mjs <path to shellwing>');
+  console.error('usage: node scripts/themes.mjs <path to Shellwing>');
   process.exit(1);
 }
 const dir = join(checkout, 'crates/config/themes');

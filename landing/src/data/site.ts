@@ -40,7 +40,7 @@ export const PRODUCT_ID = 'shellwing';
 export const PRODUCTS: Product[] = [
   {
     id: 'shellwing',
-    name: 'shellwing',
+    name: 'Shellwing',
     href: SITE_URL,
     icon: '/products/shellwing.svg',
     tagline: 'SSH client',
@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'tracewing',
-    name: 'tracewing',
+    name: 'Tracewing',
     href: TRACEWING_URL,
     icon: '/products/tracewing.svg',
     tagline: 'HTTP debugging proxy',
@@ -58,7 +58,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     id: 'packwing',
-    name: 'packwing',
+    name: 'Packwing',
     href: PACKWING_URL,
     icon: '/products/packwing.svg',
     tagline: 'File archiver',

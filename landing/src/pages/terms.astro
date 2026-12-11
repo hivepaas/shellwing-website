@@ -1,21 +1,21 @@
 ---
-// terms.astro - Terms of Service for buying and using shellwing Plus, which
+// terms.astro - Terms of Service for buying and using Shellwing Plus, which
 // Paddle's website review asks for. The seller's details are in
 // src/data/legal.ts, as on hivepaas.com, whose Paddle account sells Plus.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { legal, GRACE_DAYS, REFUND_DAYS, TRIAL_DAYS } from '../data/legal';
 import { LICENSE_URL, PORTAL_URL } from '../data/site';
 
-const pageTitle = 'Terms of Service — shellwing';
+const pageTitle = 'Terms of Service — Shellwing';
 const pageDescription =
-  'The terms for buying and using shellwing Plus and a license key. Paddle.com is the merchant of record for orders on the portal; the App Store sells Plus on iPhone and in the Mac App Store.';
+  'The terms for buying and using Shellwing Plus and a license key. Paddle.com is the merchant of record for orders on the portal; the App Store sells Plus on iPhone and in the Mac App Store.';
 ---
 
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
   path="/terms"
-  keywords="shellwing terms of service, shellwing terms, shellwing plus subscription terms"
+  keywords="Shellwing terms of service, Shellwing terms, Shellwing plus subscription terms"
 >
   <section class="section prose-top">
     <div class="container">
@@ -26,29 +26,29 @@ const pageDescription =
 
       <div class="prose">
         <p>
-          These terms apply when you buy or use shellwing Plus or a shellwing license key, and when you use the
-          HivePaaS portal at <a href={PORTAL_URL}>portal.hivepaas.com</a> for it. shellwing licenses are sold by{' '}
+          These terms apply when you buy or use Shellwing Plus or a Shellwing license key, and when you use the
+          HivePaaS portal at <a href={PORTAL_URL}>portal.hivepaas.com</a> for it. Shellwing licenses are sold by{' '}
           {legal.entityName}, {legal.address} (“we”, “us”). By starting a trial or buying Plus, you agree to them.
         </p>
 
-        <h2 id="software">1. shellwing and licenses</h2>
+        <h2 id="software">1. Shellwing and licenses</h2>
         <ul>
           <li>
-            <strong>shellwing is free software.</strong> It is released under the{' '}
+            <strong>Shellwing is free software.</strong> It is released under the{' '}
             <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">GNU General Public License v3.0</a>. These
             terms do not limit any right that license gives you.
           </li>
           <li>
-            <strong>Free has no time limit.</strong> Without a license key, shellwing runs on Free, with its limits, for
+            <strong>Free has no time limit.</strong> Without a license key, Shellwing runs on Free, with its limits, for
             every host and every device.
           </li>
           <li>
             <strong>A license is a key.</strong> A license key gives the plan you chose to your account, on every
-            device you use shellwing on, for the period you paid for. Keys are not counted per device.
+            device you use Shellwing on, for the period you paid for. Keys are not counted per device.
           </li>
           <li>
             <strong>A limit only stops what is started.</strong> No plan, downgrade or expiry deletes anything, or
-            stops what runs. Without Plus, shellwing refuses only to start what needs it: syncing through Google Drive,
+            stops what runs. Without Plus, Shellwing refuses only to start what needs it: syncing through Google Drive,
             OneDrive, iCloud or Dropbox, giving more than two hosts to AI, and session logs.
           </li>
         </ul>
@@ -75,7 +75,7 @@ const pageDescription =
 
         <h2 id="app-store">3. Plus from the App Store</h2>
         <p>
-          On iPhone and in the Mac App Store's shellwing, Plus is an App Store subscription. Apple sells it, under
+          On iPhone and in the Mac App Store's Shellwing, Plus is an App Store subscription. Apple sells it, under
           Apple's terms: Apple takes the payment, renews and cancels the subscription, and handles its refunds. Section 2
           and our Refund Policy do not apply to it. Linked to your portal account, it gives you a key for your other
           devices too, for as long as Apple says the subscription is paid.
@@ -100,22 +100,22 @@ const pageDescription =
         <h2 id="trial">5. The free trial</h2>
         <p>
           The {TRIAL_DAYS}-day trial of Plus needs no card and is not a subscription: nothing is charged, and when it ends
-          shellwing is on Free again unless you buy Plus. There is one trial per account.
+          Shellwing is on Free again unless you buy Plus. There is one trial per account.
         </p>
 
         <h2 id="keys">6. License keys</h2>
         <ul>
           <li>
-            The portal shows your key and emails it to you. shellwing checks a key on your device, so it works without
+            The portal shows your key and emails it to you. Shellwing checks a key on your device, so it works without
             internet access.
           </li>
           <li>
-            Once a day, shellwing asks the portal for a newer key, sending only the key, so that a renewal, a change or a
+            Once a day, Shellwing asks the portal for a newer key, sending only the key, so that a renewal, a change or a
             cancel reaches your device. You can turn this off in Settings › License; the key then lasts to its end.
           </li>
           <li>
             A paid key keeps working for {GRACE_DAYS} days after the period it was paid for. A trial key has no grace
-            period. shellwing is then on Free.
+            period. Shellwing is then on Free.
           </li>
           <li>
             A key carries your account's name and email address. Keep it private: do not publish it, or share it with
@@ -142,8 +142,8 @@ const pageDescription =
         <h2 id="availability">9. Availability and support</h2>
         <ul>
           <li>
-            We try to keep the portal and the services shellwing syncs through working, but do not promise that they
-            always will be. shellwing does not depend on the portal to run: keys are checked on your device, and a key
+            We try to keep the portal and the services Shellwing syncs through working, but do not promise that they
+            always will be. Shellwing does not depend on the portal to run: keys are checked on your device, and a key
             also arrives by email.
           </li>
           <li>
@@ -155,7 +155,7 @@ const pageDescription =
 
         <h2 id="warranty">10. Disclaimer</h2>
         <p>
-          shellwing is provided “as is”, as the GPL-3.0 says, and licenses and the portal are provided “as is” too,
+          Shellwing is provided “as is”, as the GPL-3.0 says, and licenses and the portal are provided “as is” too,
           without warranties of any kind, to the extent the law allows. This does not affect rights that you have as a
           consumer and that cannot be excluded.
         </p>

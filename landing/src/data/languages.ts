@@ -1,5 +1,5 @@
 // The app's languages, each with a few of its own words: the host list's
-// entries, as shellwing's crates/i18n/locales/*.ftl have them.
+// entries, as Shellwing's crates/i18n/locales/*.ftl have them.
 
 export interface Language {
   code: string;

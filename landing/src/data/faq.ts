@@ -8,14 +8,14 @@ export interface FaqItem {
 
 export const faq: FaqItem[] = [
   {
-    question: 'Is shellwing free?',
+    question: 'Is Shellwing free?',
     answer:
-      'Yes. shellwing is free software under the GPL-3.0. Every feature on this page works without an account, and syncing through storage of your own (a synced folder, WebDAV, S3 or a Git repository) is free and has no limits.',
+      'Yes. Shellwing is free software under the GPL-3.0. Every feature on this page works without an account, and syncing through storage of your own (a synced folder, WebDAV, S3 or a Git repository) is free and has no limits.',
   },
   {
-    question: 'How do AI agents use my servers through shellwing?',
+    question: 'How do AI agents use my servers through Shellwing?',
     answer:
-      "In Settings › AI, add your client (Claude Code, Claude Desktop, Codex CLI, Cursor, VS Code, Windsurf, Zed, Gemini CLI, Cline, or any that speaks MCP) and paste the config shellwing shows into it. Then give it hosts, or this computer's own terminal: for how long, and what it may do there (run commands, read or write files, read and add to your notes, use your snippets). shellwing signs in for the agent with what you saved, so it never sees a key, a password or a passphrase. Commands on your risky list wait until you allow them, AI activity keeps everything it ran, and you can pause it or take a host back at any time.",
+      "In Settings › AI, add your client (Claude Code, Claude Desktop, Codex CLI, Cursor, VS Code, Windsurf, Zed, Gemini CLI, Cline, or any that speaks MCP) and paste the config Shellwing shows into it. Then give it hosts, or this computer's own terminal: for how long, and what it may do there (run commands, read or write files, read and add to your notes, use your snippets). Shellwing signs in for the agent with what you saved, so it never sees a key, a password or a passphrase. Commands on your risky list wait until you allow them, AI activity keeps everything it ran, and you can pause it or take a host back at any time.",
   },
   {
     question: 'How do I install it, and how does it update?',
@@ -35,12 +35,12 @@ export const faq: FaqItem[] = [
   {
     question: 'Do I have to move my hosts over?',
     answer:
-      'No. shellwing reads ~/.ssh/config as OpenSSH does: aliases, Match blocks, ProxyJump, ProxyCommand, forwards, identity files, known_hosts, agents such as 1Password or Secretive, and certificates. Saved hosts in hosts.toml add groups, colors, tags and more on top.',
+      'No. Shellwing reads ~/.ssh/config as OpenSSH does: aliases, Match blocks, ProxyJump, ProxyCommand, forwards, identity files, known_hosts, agents such as 1Password or Secretive, and certificates. Saved hosts in hosts.toml add groups, colors, tags and more on top.',
   },
   {
     question: 'Where are my passwords and keys kept?',
     answer:
-      'In the vault, an encrypted file on your device, unlocked through the system keychain, Windows Hello, Touch ID or a passphrase. When it syncs, it is encrypted end to end before it leaves the device: the storage it syncs through sees only ciphertext. A recovery key always opens it. You can also have shellwing hide its windows when you are away, until your system says it is you.',
+      'In the vault, an encrypted file on your device, unlocked through the system keychain, Windows Hello, Touch ID or a passphrase. When it syncs, it is encrypted end to end before it leaves the device: the storage it syncs through sees only ciphertext. A recovery key always opens it. You can also have Shellwing hide its windows when you are away, until your system says it is you.',
   },
   {
     question: 'Are environments safe to load on a server?',

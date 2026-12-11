@@ -1,25 +1,25 @@
 ---
-// pricing.astro - Free, Plus, and Pro and Business, which come with shellwing
+// pricing.astro - Free, Plus, and Pro and Business, which come with Shellwing
 // cloud and are shown before they are sold. Plans and prices as
 // docs/design/license.md in the app's repository has them. Buy and the trial
 // are the portal's: the app's Settings › License opens the same page.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_URL, PORTAL_PRICING_URL, LICENSE_URL, SUPPORT_EMAIL } from '../data/site';
 
-const pageTitle = 'Pricing — shellwing';
+const pageTitle = 'Pricing — Shellwing';
 const pageDescription =
-  'shellwing is free, for every host and every device. Plus is $19.99 a year or $1.99 a month: sync through Google Drive, OneDrive, iCloud or Dropbox, any number of hosts for AI, and session logs.';
+  'Shellwing is free, for every host and every device. Plus is $19.99 a year or $1.99 a month: sync through Google Drive, OneDrive, iCloud or Dropbox, any number of hosts for AI, and session logs.';
 
 const faq = [
   {
     question: 'What does Free leave out?',
     answer:
-      'Three things. Signing in to Google Drive, OneDrive, iCloud or Dropbox to sync your vault; giving more than 2 hosts to AI agents; and session logs. Everything else is free: every host, every device, tabs, split panes, SFTP, port forwarding, the vault, and syncing through a folder, WebDAV, S3, Git or a shellwing server.',
+      'Three things. Signing in to Google Drive, OneDrive, iCloud or Dropbox to sync your vault; giving more than 2 hosts to AI agents; and session logs. Everything else is free: every host, every device, tabs, split panes, SFTP, port forwarding, the vault, and syncing through a folder, WebDAV, S3, Git or a Shellwing server.',
   },
   {
     question: 'Can I sync through Dropbox on Free?',
     answer:
-      'Yes, through its own app: a folder that Dropbox, OneDrive or iCloud Drive keeps in step is a folder, and a folder is free. What Plus adds is signing in to the service from shellwing, with nothing else to install. That is the only way on Android, and the only way to reach iCloud from Windows, Linux or Android.',
+      'Yes, through its own app: a folder that Dropbox, OneDrive or iCloud Drive keeps in step is a folder, and a folder is free. What Plus adds is signing in to the service from Shellwing, with nothing else to install. That is the only way on Android, and the only way to reach iCloud from Windows, Linux or Android.',
   },
   {
     question: 'What happens when Plus ends?',
@@ -29,20 +29,20 @@ const faq = [
   {
     question: 'How many devices does a key cover?',
     answer:
-      'All of yours. One key is for every device you use shellwing on, the desktop and Android; it is not counted per device. Each device takes the key once, in Settings › License: it is kept in the vault as that device’s own, and does not sync.',
+      'All of yours. One key is for every device you use Shellwing on, the desktop and Android; it is not counted per device. Each device takes the key once, in Settings › License: it is kept in the vault as that device’s own, and does not sync.',
   },
   {
-    question: 'Does shellwing send anything?',
+    question: 'Does Shellwing send anything?',
     answer:
-      'A key is checked on your device: shellwing never asks a server whether it is valid. Once a day it asks the portal for a newer key, so that a renewal or a cancel reaches your device; that request carries the key and nothing else, and Settings › License can turn it off.',
+      'A key is checked on your device: Shellwing never asks a server whether it is valid. Once a day it asks the portal for a newer key, so that a renewal or a cancel reaches your device; that request carries the key and nothing else, and Settings › License can turn it off.',
   },
   {
     question: 'How does the trial work?',
     answer:
-      'Plus is free for 14 days, once per account, started from the portal. Settings › License shows the trial and when it ends; after that, shellwing is Free again until you buy.',
+      'Plus is free for 14 days, once per account, started from the portal. Settings › License shows the trial and when it ends; after that, Shellwing is Free again until you buy.',
   },
   {
-    question: 'shellwing is free software. Why pay?',
+    question: 'Shellwing is free software. Why pay?',
     answer:
       'To keep it going. The code is GPL-3.0 and anyone may build it without the license check. Plus is what pays for the builds that can sign in to Google, Microsoft, Apple and Dropbox, and for the work on all of it.',
   },
@@ -57,7 +57,7 @@ const siteUrl = `${SITE_URL}/pricing`;
 const offers = {
   '@context': 'https://schema.org',
   '@type': 'Product',
-  name: 'shellwing',
+  name: 'Shellwing',
   url: siteUrl,
   description: pageDescription,
   offers: [
@@ -81,7 +81,7 @@ const faqData = {
   title={pageTitle}
   description={pageDescription}
   path="/pricing"
-  keywords="shellwing pricing, shellwing plus, SSH client price, SSH client subscription, SSH client sync Google Drive, SSH client for AI agents"
+  keywords="Shellwing pricing, Shellwing plus, SSH client price, SSH client subscription, SSH client sync Google Drive, SSH client for AI agents"
   jsonLd={[offers, faqData]}
 >
   <section class="section pricing-top">
@@ -90,7 +90,7 @@ const faqData = {
         <span class="section-tag">Pricing</span>
         <h1 class="section-title"><span class="text-gradient-white">Free for every host. Plus for the rest.</span></h1>
         <p class="section-desc">
-          shellwing is free, with no limit on hosts or devices. Plus syncs through the services you already use, and
+          Shellwing is free, with no limit on hosts or devices. Plus syncs through the services you already use, and
           lifts the limits on AI and session logs.
         </p>
       </div>
@@ -111,7 +111,7 @@ const faqData = {
           <ul class="check-list">
             <li>Every host and every device, without limit</li>
             <li>Tabs, split panes, SFTP, port forwarding, the local terminal</li>
-            <li>The encrypted vault, synced through a folder, WebDAV, S3, Git or a shellwing server</li>
+            <li>The encrypted vault, synced through a folder, WebDAV, S3, Git or a Shellwing server</li>
             <li>Up to <strong>2 hosts</strong> given to AI agents</li>
             <li>The AI activity log: every command an agent ran</li>
           </ul>
@@ -128,7 +128,7 @@ const faqData = {
           <p class="plan-lead">Sync anywhere, and AI without limits.</p>
           <ul class="check-list">
             <li>Everything in Free</li>
-            <li>Sync through <strong>Google Drive, OneDrive, iCloud or Dropbox</strong>, signed in from shellwing</li>
+            <li>Sync through <strong>Google Drive, OneDrive, iCloud or Dropbox</strong>, signed in from Shellwing</li>
             <li>Any number of hosts given to AI agents</li>
             <li>Session logs: <em>Start Logging</em>, or every session logged</li>
             <li>One key for all of your devices, the desktop and Android</li>
@@ -144,10 +144,10 @@ const faqData = {
           <h2 class="plan-name">Pro</h2>
           <p class="plan-price yearly"><span class="amount">$29.99</span><span class="per">a year</span></p>
           <p class="plan-price monthly"><span class="amount">$2.99</span><span class="per">a month</span></p>
-          <p class="plan-lead">Plus, with shellwing cloud.</p>
+          <p class="plan-lead">Plus, with Shellwing cloud.</p>
           <ul class="check-list">
             <li>Everything in Plus</li>
-            <li>Sync through <strong>shellwing cloud</strong>, with nothing to set up</li>
+            <li>Sync through <strong>Shellwing cloud</strong>, with nothing to set up</li>
           </ul>
           <div class="plan-actions">
             <span class="btn btn-secondary btn-disabled" aria-disabled="true">Coming soon</span>
@@ -176,7 +176,7 @@ const faqData = {
         <a href={PORTAL_PRICING_URL}>portal.hivepaas.com</a>, with{' '}
         <a href="https://www.paddle.com" target="_blank" rel="noopener noreferrer">Paddle</a>{' '}
         as our reseller and merchant of record: Paddle takes the payment, adds the tax, and sends the receipt. See our{' '}
-        <a href="/terms">Terms</a> and <a href="/refunds">Refund Policy</a>. shellwing
+        <a href="/terms">Terms</a> and <a href="/refunds">Refund Policy</a>. Shellwing
         is free software, under the{' '}
         <a href={LICENSE_URL} target="_blank" rel="noopener noreferrer">GPL-3.0</a>. Questions:{' '}
         <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.

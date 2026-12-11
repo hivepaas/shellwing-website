@@ -23,7 +23,7 @@ const {
   path,
   jsonLd = [],
   keywords,
-  ogImageAlt = 'shellwing — the SSH client that lets AI get your work done.',
+  ogImageAlt = 'Shellwing — the SSH client that lets AI get your work done.',
 } = Astro.props;
 
 const site = Astro.site ?? new URL(SITE_URL);
@@ -49,7 +49,7 @@ const ogImage = new URL('/og-image.png', site).href;
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="shellwing" />
+    <meta property="og:site_name" content="Shellwing" />
     <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
