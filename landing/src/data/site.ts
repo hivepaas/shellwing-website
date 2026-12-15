@@ -13,6 +13,17 @@ export const SUPPORT_EMAIL = 'support@hivepaas.com';
 export const PORTAL_URL = 'https://portal.hivepaas.com';
 export const PORTAL_PRICING_URL = `${PORTAL_URL}/pricing/shellwing`;
 
+// Shellwing on the App Store: one record for iPhone, iPad and Mac (Universal
+// Purchase), so one address. No storefront in it (no /vn/, no /us/), so Apple
+// sends a visitor to their own store. The iOS app is there, and the iOS
+// downloads link to it.
+//
+// SHOW_APP_STORE is about the Mac app alone, which Apple has not approved yet:
+// until it does, the note in the macOS downloads and the FAQ entry beside it
+// would promise a Mac app this page cannot deliver.
+export const APP_STORE_URL = 'https://apps.apple.com/app/id6845932866';
+export const SHOW_APP_STORE = false;
+
 // The repository's docs.
 export const PLATFORMS_DOC_URL = `${GITHUB_URL}/blob/main/docs/platforms.md`;
 export const CONFIG_DOC_URL = `${GITHUB_URL}/blob/main/docs/configuration.md`;
